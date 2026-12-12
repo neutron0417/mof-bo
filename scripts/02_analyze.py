@@ -81,8 +81,7 @@ ax.axhline(thr, ls=":", color="k", lw=1, label="Top-1% threshold")
 ax.axvline(cfg["campaign"]["n_start"], color="0.6", lw=0.8)
 ax.set_xlabel("Queries (incl. 10 random starts)")
 ax.set_ylabel("Best feasible CO$_2$ uptake (mmol/g)")
-ax.legend(frameon=False, fontsize=10, loc="lower right")
-ax.set_title(f"Mean ± std over {seeds_n} seeds", fontsize=10)
+ax.legend(frameon=False, fontsize=10, loc="lower right", title=f"Mean ± std, {seeds_n} seeds", title_fontsize=10)
 fig.tight_layout(); fig.savefig(FIG / "best_so_far.png", dpi=200); plt.close(fig)
 
 # 2. fraction of campaigns that have found a top-1% feasible MOF
@@ -126,6 +125,5 @@ for row, h in zip(curves["ei_pof"], hitcurves["ei_pof"]):
     ax.plot(x, row, color=COLOR["ei_pof"] if h <= B else "#ff7f0e", lw=1, alpha=0.7)
 ax.axhline(thr, ls=":", color="k", lw=1)
 ax.set_xlabel("Queries"); ax.set_ylabel("Best feasible CO$_2$ uptake (mmol/g)")
-ax.set_title("EI × PoF, each seed (orange = no top-1% hit)", fontsize=10)
 fig.tight_layout(); fig.savefig(FIG / "per_seed_eipof.png", dpi=200); plt.close(fig)
 print("figures saved to figures/")
