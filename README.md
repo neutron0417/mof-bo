@@ -28,6 +28,7 @@ python scripts/00_prepare_pool.py      # cleans 324,426 -> 321,781 rows, draws 5
 python tests/test_oracle.py            # pool size + no-peeking checks
 python scripts/01_run_campaigns.py 2   # 3 methods x 20 seeds, 2 worker processes (~15-30 min)
 python scripts/02_analyze.py           # results/summary.csv, results/headline.txt, figures/*.png
+python scripts/03_slide_figures.py     # extra talk figures figures/A*.png (~1 min)
 ```
 `01_run_campaigns.py` skips runs already saved in `results/runs/`; delete that folder to rerun from scratch.
 
