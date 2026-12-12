@@ -1,0 +1,31 @@
+# All decisions that change the numbers live here.
+data:
+  raw_csv: data/raw/all_MOFs_screening_data.csv
+  pool_csv: data/processed/pool.csv
+  pool_size: 5000          # random subsample of the cleaned 324k library
+  pool_seed: 0             # fixes which 5,000 MOFs are in the pool
+
+target:
+  column: "CO2_binary_uptake_P0.15bar_T298K [mmol/g]"   # maximize
+  top_fraction: 0.01       # "hit" = feasible MOF in the top 1% of feasible uptake
+
+constraint:
+  column: "heat_adsorption_CO2_binary_P0.15bar_T298K [kcal/mol]"
+  max_value: 7.0           # Q_st <= 7 kcal/mol counts as feasible (cheap regeneration)
+
+features:                  # geometric descriptors only; standardized on pool inputs
+  - "volume [A^3]"
+  - "weight [u]"
+  - "surface_area [m^2/g]"
+  - "void_fraction"
+  - "void_volume [cm^3/g]"
+  - "largest_free_sphere_diameter [A]"
+  - "largest_included_sphere_along_free_sphere_path_diameter [A]"
+  - "largest_included_sphere_diameter [A]"
+
+campaign:
+  budget: 150              # total queries per campaign, starts included
+  n_start: 10              # random starting points
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  methods: [random, ei, ei_pof]
+  gp_restarts: 1           # hyperparameter optimizer restarts per refit

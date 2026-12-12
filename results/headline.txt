@@ -1,0 +1,10 @@
+pool N=5000, feasible=4677 (93.5%), Q_st<= 7.0 kcal/mol
+top-1% feasible threshold = 1.996 mmol/g, K = 47 target MOFs
+best feasible = 3.709, best overall = 4.556 mmol/g
+expected random queries to first hit (N+1)/(K+1) = 104.2
+n_hit counts censored campaigns (not found in budget) as budget+1 = 151
+
+method  found_rate  n_hit_mean  n_hit_median  best_mean  best_std  n_infeasible_mean  AF_vs_random_mean  AF_vs_random_expected
+    ei        0.95        43.1          29.5      3.444     0.502              41.10              1.782                  2.417
+ei_pof        1.00        32.0          25.5      3.574     0.237              20.35              2.400                  3.256
+random        0.80        76.8          57.5      2.500     0.559               9.60              1.000                  1.357
